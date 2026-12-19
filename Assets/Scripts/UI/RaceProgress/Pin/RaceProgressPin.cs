@@ -34,7 +34,7 @@ public class RaceProgressPin : MonoBehaviour
     private void UpdatePosition()
     {
         if (_targetSkater == null) return; 
-        var playerInfo = RaceGameMode.Instance.GetProgressOfPlayer(_targetSkater);
+        var playerInfo = RaceGameMode.Instance.GetPlayerInfo(_targetSkater);
         Vector2 pinPosition = new Vector2(playerInfo.Completion, 0.5f);
 
         _rectTransform.anchoredPosition = Vector2.zero;

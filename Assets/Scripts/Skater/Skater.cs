@@ -36,7 +36,6 @@ public class Skater : MonoBehaviour
     public enum SkaterState
     {
         GodMode,
-        Idle,
         Grounded,
         Jumping,
         Grind,
@@ -47,7 +46,8 @@ public class Skater : MonoBehaviour
     public bool IsGrounded => _CharacterState == SkaterState.Grounded;
 
     [Header("Components")]
-    public PlayerController _PlayerController;
+    public PlayerController PlayerController => _PlayerController;
+    [SerializeField]private PlayerController _PlayerController;
     protected Rigidbody2D _RigidBody;
     protected CircleCollider2D _CirlceCollider;
 
@@ -135,7 +135,7 @@ public class Skater : MonoBehaviour
         AudioEvent[] events = { JumpSFX,GrindOnSFX,GrindOffSFX,GrindSFX};
     }
 
-    private void Start()
+    private void Awake()
     {
         _InitRigidbody();
         _SpriteRenderer = GetComponentInChildren<SpriteRenderer>();
@@ -155,9 +155,6 @@ public class Skater : MonoBehaviour
         var lastPosition = this.transform.position;
         switch (_CharacterState)
         {
-            case SkaterState.Idle:
-                    this.ApplyGravity(Vector2.down);
-                    break;
             case SkaterState.Grounded:
                 {
                     bool solidGround = Vector2.Angle(_UpVector, Vector2.up) < 45.0f;
@@ -173,7 +170,6 @@ public class Skater : MonoBehaviour
                     }
                     Move(_PlayerController.Move);
                     ApplyGravity(Vector2.down);
-                    
 
                     var floorCast = RaycastFloor();
                     if (!floorCast.Success)
@@ -200,10 +196,8 @@ public class Skater : MonoBehaviour
                     {
                         Jump();
                         this._CharacterState = SkaterState.Jumping;
-
                         this.JumpSFX.Play();
                     }
-
                     break;
                 }
             case SkaterState.Jumping:

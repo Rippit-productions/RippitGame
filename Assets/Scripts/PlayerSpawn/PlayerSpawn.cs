@@ -37,9 +37,9 @@ namespace PlayerSpawn
             return selection;
         }
 
-        public GameObject[] SpawnPlayers()
+        public Skater[] SpawnPlayers()
         {
-            List<GameObject> spawnedObjects = new List<GameObject>();
+            List<Skater> spawnedObjects = new List<Skater>();
             if (GameManager.Instance.CharacterSelection.Count == 0)
             {
                 var newPlayerObj = GameObject.Instantiate(PrefabOptions[0].Prefab);
@@ -47,8 +47,7 @@ namespace PlayerSpawn
 
                 var Skater = newPlayerObj.GetComponent<Skater>();
                 var playerIndex = Skater.PlayerIndex;
-
-                spawnedObjects.Add(newPlayerObj);
+                spawnedObjects.Add(Skater);
             }
             else
             {
@@ -59,7 +58,7 @@ namespace PlayerSpawn
                     var playerIndex = selection.Key;
                     var newPlayerObj = PlayerInput.Instantiate(toSpawn, playerIndex, null, -1, inputDevice).gameObject;
                     newPlayerObj.transform.position = transform.position;
-                    spawnedObjects.Add(newPlayerObj);
+                    spawnedObjects.Add(newPlayerObj.GetComponent<Skater>());
                 }
             }
             return spawnedObjects.ToArray();

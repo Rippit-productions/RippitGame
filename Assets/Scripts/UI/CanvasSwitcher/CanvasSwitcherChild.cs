@@ -24,13 +24,13 @@ public class CanvasSwitcherChild : MonoBehaviour
     public void GotoNextLayer()
     {
         if (ParentSwitcher == null) return;
-        ParentSwitcher.ActiveIndex += 1;
+        ParentSwitcher.SetActiveIndex(ParentSwitcher.CurrentLayer + 1);
     }
 
     public void GotoPreviousLayer()
     {
         if (ParentSwitcher == null) return;
-        ParentSwitcher.ActiveIndex -= 1;
+        ParentSwitcher.SetActiveIndex(ParentSwitcher.CurrentLayer -  1);
     }
     
 }

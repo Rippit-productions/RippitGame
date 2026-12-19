@@ -92,15 +92,13 @@ public class CanvasSwitcherEditor : Editor
     private static void _EditorRefresh(CanvasSwitcher Target)
     {
         if (Target == null) return;
-        bool ShowDefault = true;
+        var selection = Selection.activeTransform;
 
-        if (Selection.activeTransform)
-        {
-            if (Selection.activeTransform.IsChildOf(Target.transform) && Selection.activeTransform != Target.transform)
-            {
-                ShowDefault = false;
-            }
-        }
+        if (selection == null) return;
+        else if (selection != Target.transform && !selection.IsChildOf(Target.transform))
+            return;
+        bool ShowDefault = selection == Target.transform;
+
 
         for (int i = 0; i < Target.transform.childCount; i++)
         {

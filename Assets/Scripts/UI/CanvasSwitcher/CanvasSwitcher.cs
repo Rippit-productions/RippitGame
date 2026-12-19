@@ -3,29 +3,12 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class CanvasSwitcher : MonoBehaviour
 {
-    public int ActiveIndex
-    {
-        get
-        {
-            return _ActiveIndex;
-        }
-        set
-        {
-            var newIndex = value;
-            if (transform.childCount == 0) return;
-            else if (newIndex < 0 || newIndex >= transform.childCount) return;
-            else if (_ActiveIndex != newIndex)
-            {
-                _ActiveIndex = newIndex;
-                Refresh();
-            }
-            
-        }
-    }
-    public int _ActiveIndex;
+    public int CurrentLayer => _CurrentLayer;
+    private int _CurrentLayer;
 
     [SerializeField]public int DefaultIndex = 0;
 
@@ -39,11 +22,19 @@ public class CanvasSwitcher : MonoBehaviour
     {
         for (int i = 0; i < transform.childCount; i++)
         {
-            transform.GetChild(i).gameObject.SetActive(i == _ActiveIndex);
+            transform.GetChild(i).gameObject.SetActive(i == _CurrentLayer);
         }
     }
 
-    public void SetActiveIndex(int newIndex) => ActiveIndex = newIndex;
+    public void SetActiveIndex(int newIndex){
+        if (transform.childCount == 0) return;
+        else if (newIndex < 0 || newIndex >= transform.childCount) return;
+        else if (_CurrentLayer != newIndex)
+        {
+            _CurrentLayer = newIndex;
+            Refresh();
+        }
+    }
 
     /// <summary>
     /// Set Canvas layer to show target Child Object.

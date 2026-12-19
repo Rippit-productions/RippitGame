@@ -6,18 +6,19 @@ using UnityEngine.Events;
 using GameLevel;
 
 [RequireComponent(typeof(Track))]
-public class RaceGameMode : MonoBehaviour
+public class RaceGameMode : BaseGameMode
 {
     public SceneReference CharacterSelectScene;
     public static RaceGameMode Instance => FindFirstObjectByType<RaceGameMode>();
     public enum RaceState
     {
         Intro,
+        CountDown,
         InProgress,
         Finished
     }
 
-    private RaceState _State = RaceState.Intro;
+    private RaceState _State = RaceState.CountDown;
     public RaceState State => _State;
 
     public const string FMODParam_RaceEnd = "RaceEnd";
@@ -53,55 +54,76 @@ public class RaceGameMode : MonoBehaviour
 
     List<PlayerInfo> _Players = new List<PlayerInfo>();
 
-    private void Awake()
+    private new void Awake()
     {
-        _State = RaceState.Intro;
-        var players = PlayerSpawn.PlayerSpawn.Instance.SpawnPlayers();
-
+        base.Awake();
+        this.SetPausable(false);
         Skater.OnSkaterSpawn += OnSkaterSpawn;
-
         Skater.OnSkateDestroy += OnSKaterDestroy;
-
-        Debug.Log($"Players = {Skater.All.Length}");
-    }
-
-    void Start()
-    {
-        StartRace();
-    }
-
-    private void OnDestroy()
-    {
-        Skater.OnSkaterSpawn -= OnSkaterSpawn;
-        Skater.OnSkateDestroy -= OnSKaterDestroy;
-    }
-    public void StartRace()
-    {
-        _State = RaceState.InProgress;
         _track = GetComponent<Track>();
+
+        var players = PlayerSpawn.PlayerSpawn.Instance.SpawnPlayers();
+        // Set Pause Event
+        players[0].PlayerController.Pause.started += (inputcontext) =>
+        {
+            if (!this.IsPaused)
+                Pause();
+            else UnPause();
+            var TargetUIObj = _PauseMenu.DefaultObject;
+            var controller = Skater.All[0].PlayerController;
+            controller.SetUIFocus(TargetUIObj);
+        };
+
+        foreach (var player in players)
+        {
+            player.PlayerController.SetEnabled(false);
+        }
     }
+
 
     // Update is called once per frame
     void Update()
     {
-        switch (_State)
+        
+        if (IsPaused == false)
         {
-            case RaceState.InProgress:
-                _timer += Time.deltaTime;
-                UpdateLeaderboard();
+            switch (_State)
+            {
+                case RaceState.InProgress:
+                    _timer += Time.deltaTime;
+                    UpdateLeaderboard();
 
-                if (IsRaceFinished())
-                {
-                    Level.GetInstance().LevelMusic.SetAudioParam(FMODParam_RaceEnd, 1.0f);
-                    this._State = RaceState.Finished;
-                    this.OnRaceFinish.Invoke();
-                }
-                break;
+                    if (IsRaceFinished())
+                    {
+                        Level.GetInstance().LevelMusic.SetAudioParam(FMODParam_RaceEnd, 1.0f);
+                        this._State = RaceState.Finished;
+                        this.OnRaceFinish.Invoke();
+                    }
+                    break;
 
-            default:
-                break;
+                default:
+                    break;
+            }
         }
     }
+    private new void OnDestroy()
+    {
+        base.OnDestroy();
+        //Unbind Events 
+        Skater.OnSkaterSpawn -= OnSkaterSpawn;
+        Skater.OnSkateDestroy -= OnSKaterDestroy;
+    }
+
+    public void StartRace()
+    {
+        foreach (var player in Skater.All)
+        {
+            player.PlayerController.SetEnabled(true);
+        }
+        _State = RaceState.InProgress;
+        this.SetPausable(true);
+    }
+
     public string GetTimeString()
     {
         var timespan = System.TimeSpan.FromSeconds(_timer);
@@ -133,25 +155,29 @@ public class RaceGameMode : MonoBehaviour
         {
             var playerPosition = _Players[i].SkaterComponent.transform.position;
             var checkPointIndex = _Players[i].TargetCheckPoint;
-
-
+            
             var info = _Players[i];
+            //Check if checkpoint reached
             if (_track.PointOverlapsCheckPoint(playerPosition, checkPointIndex))
             {
+                info.SkaterComponent.RespawnPosition = _track.GetRespawnPosition(checkPointIndex);
+
                 info.TargetCheckPoint += 1;
                 if (info.TargetCheckPoint >= _track.CheckPoints.Length)
                 {
                     info.Lap += 1;
                     info.TargetCheckPoint = 0;
                 }
-
                 if (info.Lap == _track.Laps)
                 {
                     info.Finished = true;
                     info.FinalTime = _timer;
                 }
-                info.SkaterComponent.RespawnPosition = _track.GetRespawnPosition(checkPointIndex);
+                
             }
+            
+            
+            // Calculate Progress Value
             float ProgressValue = info.Lap;
 
             float splineValue = _track.GetPointOnTrack(
@@ -181,7 +207,7 @@ public class RaceGameMode : MonoBehaviour
         return leaderboard.ToArray();
     }
 
-    public PlayerInfo GetProgressOfPlayer(Skater target)
+    public PlayerInfo GetPlayerInfo(Skater target)
     {
         return _Players.Where(info => info.SkaterComponent == target).FirstOrDefault();
     }
@@ -210,8 +236,11 @@ public class RaceGameMode : MonoBehaviour
             }
         }
     }
-
-    private void OnSkaterSpawn(Skater newPlayer) => AddPlayerToRace (newPlayer);
+    
+    private void OnSkaterSpawn(Skater newPlayer)
+    {
+        AddPlayerToRace(newPlayer);
+    }
 
     private void OnSKaterDestroy(Skater skater)
     {
