@@ -49,11 +49,11 @@ public class LeaderboardItem : MonoBehaviour
         _rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, newSize.x);
         _rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, newSize.y);
 
+        var leaderboard = RaceGameMode.Instance.GetLeaderboard();
 
-        var board = RaceGameMode.Instance.GetLeaderboard();
-        if (transform.GetSiblingIndex() < board.Length)
+        if (transform.GetSiblingIndex() < leaderboard.Length)
         {
-            SkaterNameText.text = board[transform.GetSiblingIndex()].SkaterComponent.gameObject.name.ToUpper();
+            SkaterNameText.text = leaderboard[transform.GetSiblingIndex()].SkaterComponent.gameObject.name.ToUpper();
         }
         else
         {

@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-
 [RequireComponent(typeof(HorizontalOrVerticalLayoutGroup))]
 public class Leaderboard : MonoBehaviour
 {
@@ -21,7 +20,5 @@ public class Leaderboard : MonoBehaviour
             var newGameObj = GameObject.Instantiate(PinPrefab);
             newGameObj.transform.SetParent(transform,false);
         }
-        
     }
-    
 }

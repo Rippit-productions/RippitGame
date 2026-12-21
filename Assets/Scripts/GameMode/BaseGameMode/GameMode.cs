@@ -11,6 +11,9 @@ using UnityEngine.Events;
 
 public class BaseGameMode : MonoBehaviour
 {
+    public static BaseGameMode Instance => _Instance;
+    private static BaseGameMode _Instance;
+    
     [SerializeField] protected PauseMenu _PauseMenu;
 
     private bool _CanPause = true;
@@ -24,6 +27,14 @@ public class BaseGameMode : MonoBehaviour
 
     protected void Awake()
     {
+        if (_Instance != null)
+        {
+            GameObject.Destroy(this.gameObject);
+        }
+        else
+        {
+            _Instance = this;
+        }
         _PauseMenu.OnMenuClose.AddListener(UnPause);
     }
 

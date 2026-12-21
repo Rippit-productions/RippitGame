@@ -6,12 +6,6 @@ using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.UI;
 using UnityEngine.UIElements.InputSystem;
 
-public enum PlayerControllerMode
-{
-    Default,
-    UI
-}
-
 [RequireComponent(typeof(InputSystemUIInputModule))]
 [RequireComponent(typeof(MultiplayerEventSystem))]
 [RequireComponent(typeof(PlayerInput))]
@@ -37,9 +31,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private InputActionReference _GrappleAction;
     [SerializeField] private InputActionReference _PauseAction;
 
-
     public InputAction Pause => _PlayerInputComponent.actions.FindAction(_PauseAction.name);
-
     public Vector2 Move => _PlayerInputComponent.actions.FindAction(_MoveAction.name).ReadValue<Vector2>();
     public float NoMoveInput => _NoMoveInputTime;
     public InputAction Jump => _PlayerInputComponent.actions.FindAction(_JumpAction.name);
@@ -66,18 +58,6 @@ public class PlayerController : MonoBehaviour
         _PlayerInputComponent = GetComponent<PlayerInput>();
         _PlayerInputComponent.notificationBehavior = PlayerNotifications.InvokeCSharpEvents;
         _PlayerInputComponent.notificationBehavior = PlayerNotifications.InvokeCSharpEvents;
-    }
-
-    public void EnableUIMode()
-    {
-        _PlayerInputComponent.actions.FindActionMap(_UIActionMap).Enable();
-        _PlayerInputComponent.actions.FindActionMap(_DefaultActionMap).Disable();
-    }
-
-    public void EnableGameMode()
-    {
-        _PlayerInputComponent.actions.FindActionMap(_UIActionMap).Disable();
-        _PlayerInputComponent.actions.FindActionMap(_DefaultActionMap).Enable();
     }
 
     public void SetUIFocus(GameObject target)

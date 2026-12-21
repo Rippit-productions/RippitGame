@@ -88,7 +88,6 @@ public class Skater : MonoBehaviour
     [SerializeField, Range(0.0f, 0.5f)] private float _GrindExitClearance = 0.08f;
 
     private SkaterGrindAction _GrindAction = new SkaterGrindAction();
-    private SkaterGrappleAction _GrappleAction = new SkaterGrappleAction();
     private RigidbodyType2D _PreGrindBodyType = RigidbodyType2D.Dynamic;
     private CollisionDetectionMode2D _PreGrindCollisionMode = CollisionDetectionMode2D.Discrete;
     private bool _HasStoredPreGrindPhysics = false;
@@ -97,7 +96,6 @@ public class Skater : MonoBehaviour
     public PlayerUIController UIController => _UIController;
     private PlayerUIController _UIController;
     [SerializeField] private GameObject UIControllerPrefab;
-
 
     [Header("Sounds")]
     [SerializeField] private SkaterSoundSet SoundSet;
@@ -142,11 +140,18 @@ public class Skater : MonoBehaviour
         _AnimatorComp = GetComponentInChildren<Animator>();
         _PlayerController = GetComponent<PlayerController>();
         _UIController = GetComponent<PlayerUIController>();
+
         var newCamera = PlayerCamera.CreateCamera(this);
         _InitSounds();
+
         this._CharacterState = SkaterState.Grounded;
         this.RespawnPosition = transform.position;
+
         OnSkaterSpawn.Invoke(this);
+
+        var GameMode = BaseGameMode.Instance;
+        GameMode.OnPause.AddListener(_OnGamePause);
+        GameMode.OnUnPause.AddListener(_OnGameUnPause);
     }
 
     // Update is called once per frame
@@ -283,6 +288,7 @@ public class Skater : MonoBehaviour
         }
         UpdateSpriteTransform();
     }
+
     public Bounds GetBounds()
     {
         return RigidBodyBounds.Get2DBodyBounds(_RigidBody);
@@ -336,7 +342,6 @@ public class Skater : MonoBehaviour
         }
         this.GrindSFX.Stop();
         this.GrindOffSFX.Play();
-
         this.OnGrind.Invoke(false);
     }
 
@@ -386,17 +391,6 @@ public class Skater : MonoBehaviour
 
         this.PlayAnimationState(JumpAnimation);
     }
-    public void SetPosition(Vector2 NewPosition)
-    {
-        _RigidBody.position = NewPosition;
-        transform.position = NewPosition; 
-    }
-
-    public void GotoRespawnPoint()
-    {
-        _RigidBody.position = RespawnPosition;
-        _RigidBody.velocity = Vector2.zero; 
-    }
 
     protected void ApplyGravity(Vector2 GravityVector)
     {
@@ -410,7 +404,6 @@ public class Skater : MonoBehaviour
         }
         return _RigidBody.velocity.magnitude / Maxspeed;
     }
-
 
     //Floor Raycasting
     protected (bool Success, RaycastHit2D Result) RaycastFloor()
@@ -534,11 +527,23 @@ public class Skater : MonoBehaviour
         }
     }
 
+    private void _OnGamePause()
+    {
+        this.enabled = false;
+    }
+    private void _OnGameUnPause()
+    {
+        this.enabled = true;
+    }
+
+
+    //GameObject Event
     private void OnDestroy()
     {
         OnSkateDestroy.Invoke(this);
     }
 
+    //Debug 
 #if UNITY_EDITOR && RIPPIT_DEBUG_GIZMOS
     // Draw Debug Gizmos
     void OnDrawGizmos()

@@ -12,19 +12,15 @@ public class PauseMenu : MonoBehaviour
 
     private void Awake()
     {
+        var GameMode = BaseGameMode.Instance;
+        GameMode.OnPause.AddListener(OpenMenu);
+        GameMode.OnUnPause.AddListener(CloseMenu);
         this.gameObject.SetActive(false);
     }
 
-    // Start is called before the first frame update
-    void Start()
+    private void OpenMenu()
     {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        this.gameObject.SetActive(true);
     }
 
     public void CloseMenu()

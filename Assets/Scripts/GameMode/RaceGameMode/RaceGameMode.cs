@@ -9,7 +9,7 @@ using GameLevel;
 public class RaceGameMode : BaseGameMode
 {
     public SceneReference CharacterSelectScene;
-    public static RaceGameMode Instance => FindFirstObjectByType<RaceGameMode>();
+    public static new RaceGameMode Instance => FindFirstObjectByType<RaceGameMode>();
     public enum RaceState
     {
         Intro,

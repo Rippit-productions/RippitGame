@@ -1,7 +1,6 @@
 ﻿using CharacterSelect;
 using RippitGameManager;
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -11,7 +10,7 @@ namespace PlayerSpawn
 {
     [Serializable]
     public struct SpawnPrefab {
-        public CharacterSelect.Character CharacterName;
+        public Character CharacterName;
         public GameObject Prefab; 
     }
     public class PlayerSpawn : MonoBehaviour
@@ -29,7 +28,6 @@ namespace PlayerSpawn
                 SpawnPlayers();
             }
         }
-
         public GameObject GetPrefabForCharacter (CharacterSelect.Character character)
         {
             var selection = PrefabOptions.Where(p => p.CharacterName == character).FirstOrDefault().Prefab;
@@ -53,10 +51,12 @@ namespace PlayerSpawn
             {
                 foreach (KeyValuePair<int,PlayerCharacterSelection> selection in GameManager.Instance.CharacterSelection)
                 {
-                    var toSpawn = GetPrefabForCharacter(selection.Value.Character);
-                    var inputDevice = selection.Value.InputDevice;
+                    GameObject toSpawn = GetPrefabForCharacter(selection.Value.Character);
+                    InputDevice[] InputDevice = selection.Value.InputDevice;
+                    InputDevice.Append(Mouse.current);
+
                     var playerIndex = selection.Key;
-                    var newPlayerObj = PlayerInput.Instantiate(toSpawn, playerIndex, null, -1, inputDevice).gameObject;
+                    GameObject newPlayerObj = PlayerInput.Instantiate(toSpawn, playerIndex, null, -1, InputDevice).gameObject;
                     newPlayerObj.transform.position = transform.position;
                     spawnedObjects.Add(newPlayerObj.GetComponent<Skater>());
                 }
