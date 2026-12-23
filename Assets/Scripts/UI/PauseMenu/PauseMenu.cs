@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
-public class PauseMenu : MonoBehaviour
+public class PauseMenu : Menu
 {
     public GameObject DefaultObject => _DefaultObject;
     [SerializeField] private GameObject _DefaultObject;

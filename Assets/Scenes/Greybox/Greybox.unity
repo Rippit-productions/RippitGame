@@ -18131,25 +18131,29 @@ PrefabInstance:
       propertyPath: m_Name
       value: Pause Menu
       objectReference: {fileID: 0}
+    - target: {fileID: 1002586851573387620, guid: 16ac87c61847bbb49af2e8b68967d731, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1503697370052733998, guid: 16ac87c61847bbb49af2e8b68967d731, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1503697370052733998, guid: 16ac87c61847bbb49af2e8b68967d731, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1503697370052733998, guid: 16ac87c61847bbb49af2e8b68967d731, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 0
+      value: 297.36
       objectReference: {fileID: 0}
     - target: {fileID: 1503697370052733998, guid: 16ac87c61847bbb49af2e8b68967d731, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 297.36
       objectReference: {fileID: 0}
     - target: {fileID: 1503697370052733998, guid: 16ac87c61847bbb49af2e8b68967d731, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -204.9
       objectReference: {fileID: 0}
     - target: {fileID: 3886934708413765357, guid: 16ac87c61847bbb49af2e8b68967d731, type: 3}
       propertyPath: m_Pivot.x
@@ -18233,23 +18237,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3957998442052246828, guid: 16ac87c61847bbb49af2e8b68967d731, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3957998442052246828, guid: 16ac87c61847bbb49af2e8b68967d731, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3957998442052246828, guid: 16ac87c61847bbb49af2e8b68967d731, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 0
+      value: 297.36
       objectReference: {fileID: 0}
     - target: {fileID: 3957998442052246828, guid: 16ac87c61847bbb49af2e8b68967d731, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 297.36
       objectReference: {fileID: 0}
     - target: {fileID: 3957998442052246828, guid: 16ac87c61847bbb49af2e8b68967d731, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -144.9
       objectReference: {fileID: 0}
     - target: {fileID: 4806408478263393096, guid: 16ac87c61847bbb49af2e8b68967d731, type: 3}
       propertyPath: OnMenuClose.m_PersistentCalls.m_Calls.Array.size

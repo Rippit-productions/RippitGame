@@ -1,6 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
-using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.UI;
@@ -49,10 +47,6 @@ public class MainMenu : Menu
     {
         GameManager.Instance.LoadScene(_GreyboxScene);
     }
-
     // Update is called once per frame
-    void Update()
-    {
-        
-    }
+
 }

@@ -132,7 +132,6 @@ public class Skater : MonoBehaviour
 
         AudioEvent[] events = { JumpSFX,GrindOnSFX,GrindOffSFX,GrindSFX};
     }
-
     private void Awake()
     {
         _InitRigidbody();
@@ -173,8 +172,8 @@ public class Skater : MonoBehaviour
                     {
                         StickToFloor();
                     }
-                    Move(_PlayerController.Move);
                     ApplyGravity(Vector2.down);
+
 
                     var floorCast = RaycastFloor();
                     if (!floorCast.Success)
@@ -197,6 +196,7 @@ public class Skater : MonoBehaviour
                         this.PlayAnimationState(StandAnimation);
                     }
 
+                    Move(_PlayerController.Move);
                     if (_PlayerController.Jump.WasPressedThisFrame())
                     {
                         Jump();

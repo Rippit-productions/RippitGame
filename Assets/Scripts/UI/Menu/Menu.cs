@@ -3,41 +3,44 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.InputSystem.UI;
 
 
 public class Menu : MonoBehaviour
 {
-    [SerializeField]protected bool TakeFocusOnAwake = true;
-    public GameObject DefaultObj;
+    [SerializeField] protected bool TakeFocusOnStart = true;
+    [SerializeField] private GameObject _DefaultObj;
     // GameObject to go back to when back button is pressed.
-    private GameObject BackObject;
 
-    private CanvasSwitcher[] _CanvasSwitchers => GetComponentsInChildren<CanvasSwitcher>();
+    private PlayerController _OwnerController;
+
+    private CanvasSwitcher _CanvasSwitchers => GetComponentInChildren<CanvasSwitcher>();
     protected void Start()
     {
-        EventSystem.current.SetSelectedGameObject(DefaultObj);
-    }
-
-    public void GoToBackObject()
-    {
-        if (BackObject == null) return;
-        SwitchTo(BackObject);
-        BackObject = null;
-    }
-
-    public void SwitchTo(GameObject TargetObj)
-    {
-        if (!TargetObj.transform.IsChildOf(this.transform)) return;
-        EventSystem.current.SetSelectedGameObject(TargetObj);
-        foreach (var switcher in _CanvasSwitchers)
+        if (TakeFocusOnStart)
         {
-            switcher.SwitchToObject(TargetObj);
+            EventSystem.current.SetSelectedGameObject(_DefaultObj);
         }
     }
 
-    public void SetBackObject(GameObject TargetObj)
+    public Menu GetRootMenu()
     {
-        BackObject = TargetObj;
+        var menus = GetComponentsInParent<Menu>();
+        if (menus.Length == 0) return this;
+        else
+        {
+            return menus.Last();
+        }
     }
+
+    public void TakeControllerFocus(PlayerController Controller)
+    {
+        Controller.SetUIFocus(this._DefaultObj);
+        Controller.SetUIRoot(GetRootMenu().gameObject);
+    }
+
+    public void GiveFocusToMenu(Menu TargetMenu)
+    {
+        TargetMenu.TakeControllerFocus(this._OwnerController);
+    }
+
 }

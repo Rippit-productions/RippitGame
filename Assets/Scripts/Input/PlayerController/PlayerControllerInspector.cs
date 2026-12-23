@@ -29,11 +29,8 @@ public class PlayerControllerInspector : Editor
             root.Add(actionField);
         }
 
-
         // Input Map Fields
         root.Add(CreateInputMapField("Default Map", serializedObject.FindProperty("_DefaultActionMap")));
-        root.Add(CreateInputMapField("Player Map", serializedObject.FindProperty("_PlayerActionMap")));
-        root.Add(CreateInputMapField("UI", serializedObject.FindProperty("_UIActionMap")));
 
         return root;
     }
@@ -43,6 +40,11 @@ public class PlayerControllerInspector : Editor
     {
         var field = new DropdownField(name);
         field.choices.AddRange(GetActionMapNames());
+        field.RegisterCallback<FocusInEvent>(e =>
+        {
+            field.choices.Clear();
+            field.choices.AddRange(GetActionMapNames());
+        });
         field.BindProperty(property);
         return field;
     }

@@ -60,9 +60,19 @@ public class PlayerController : MonoBehaviour
         _PlayerInputComponent.notificationBehavior = PlayerNotifications.InvokeCSharpEvents;
     }
 
+    private void Start()
+    {
+        _PlayerInputComponent.SwitchCurrentActionMap(_DefaultActionMap);
+    }
+
     public void SetUIFocus(GameObject target)
     {
         EventSystem.SetSelectedGameObject(target);
+    }
+
+    public void SetUIRoot(GameObject target)
+    {
+        EventSystem.playerRoot = target;
     }
 
     public void SetEnabled(bool value)
