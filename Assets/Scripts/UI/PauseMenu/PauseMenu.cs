@@ -5,16 +5,13 @@ using UnityEngine.Events;
 
 public class PauseMenu : Menu
 {
-    public GameObject DefaultObject => _DefaultObject;
-    [SerializeField] private GameObject _DefaultObject;
-
+    public static PauseMenu Instance => FindFirstObjectByType<PauseMenu>(FindObjectsInactive.Include);
     public UnityEvent OnMenuClose = new UnityEvent();
 
     private void Awake()
     {
-        var GameMode = BaseGameMode.Instance;
-        GameMode.OnPause.AddListener(OpenMenu);
-        GameMode.OnUnPause.AddListener(CloseMenu);
+        BaseGameMode.OnPause.AddListener(OpenMenu);
+        BaseGameMode.OnUnPause.AddListener(CloseMenu);
         this.gameObject.SetActive(false);
     }
 
@@ -26,6 +23,7 @@ public class PauseMenu : Menu
     public void CloseMenu()
     {
         this.gameObject.SetActive(false);
+        BaseGameMode.Instance.UnPause();
         OnMenuClose.Invoke();
     }
 }

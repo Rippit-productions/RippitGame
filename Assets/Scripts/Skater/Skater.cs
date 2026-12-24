@@ -36,6 +36,7 @@ public class Skater : MonoBehaviour
     public enum SkaterState
     {
         GodMode,
+        Idle,
         Grounded,
         Jumping,
         Grind,
@@ -148,9 +149,8 @@ public class Skater : MonoBehaviour
 
         OnSkaterSpawn.Invoke(this);
 
-        var GameMode = BaseGameMode.Instance;
-        GameMode.OnPause.AddListener(_OnGamePause);
-        GameMode.OnUnPause.AddListener(_OnGameUnPause);
+        BaseGameMode.OnPause.AddListener(_OnGamePause);
+        BaseGameMode.OnUnPause.AddListener(_OnGameUnPause);
     }
 
     // Update is called once per frame
@@ -172,18 +172,10 @@ public class Skater : MonoBehaviour
                     {
                         StickToFloor();
                     }
-                    ApplyGravity(Vector2.down);
+                    ApplyGravity();
 
 
-                    var floorCast = RaycastFloor();
-                    if (!floorCast.Success)
-                    {
-                        this._CharacterState = SkaterState.Jumping;
-                    }
-                    else
-                    {
-                        this._UpVector = floorCast.Result.normal;
-                    }
+                    CheckFloor();
 
                     //Animation 
                     if (this.GetNormalisedSpeed() > 0.1f && this.GetNormalisedSpeed() < 0.7f)
@@ -208,7 +200,7 @@ public class Skater : MonoBehaviour
             case SkaterState.Jumping:
                 {
                     Move(_PlayerController.Move);
-                    ApplyGravity(Vector2.down);
+                    ApplyGravity();
 
                     // Add AirTime
                     _UpVector = Vector3.up;
@@ -392,9 +384,9 @@ public class Skater : MonoBehaviour
         this.PlayAnimationState(JumpAnimation);
     }
 
-    protected void ApplyGravity(Vector2 GravityVector)
+    protected void ApplyGravity() 
     {
-        _RigidBody.AddForce(GravityVector * this.Gravity * Time.deltaTime, ForceMode2D.Impulse);
+        _RigidBody.AddForce(Vector3.down * this.Gravity * Time.deltaTime, ForceMode2D.Impulse);
         return;
     }
     public float GetNormalisedSpeed()
@@ -405,8 +397,21 @@ public class Skater : MonoBehaviour
         return _RigidBody.velocity.magnitude / Maxspeed;
     }
 
-    //Floor Raycasting
-    protected (bool Success, RaycastHit2D Result) RaycastFloor()
+
+
+    private void CheckFloor()
+    {
+        var floorCast = RaycastFloor();
+        if (!floorCast.Success)
+        {
+            this._CharacterState = SkaterState.Jumping;
+        }
+        else
+        {
+            this._UpVector = floorCast.Result.normal;
+        }
+    }
+    private (bool Success, RaycastHit2D Result) RaycastFloor()
     {
         if (!_RigidBody)
         {

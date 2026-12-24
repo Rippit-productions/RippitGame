@@ -13,21 +13,22 @@ public class MainMenu : Menu
 
     [SerializeField] private SceneReference _CharacterSelectScene;
     [SerializeField] private SceneReference _GreyboxScene;
+
+
     // Start is called before the first frame update
     private new void Start()
     {
         base.Start();
-        StartCoroutine(Init());
+        Init();
     }
 
-    IEnumerator Init()
+    void Init()
     {
         InputSystemUIInputModule InputModule = FindFirstObjectByType<InputSystemUIInputModule>();
-        InputModule.leftClick.action.performed += ClickActionCallback;
-        yield break;
+        InputModule.leftClick.action.performed += OnClick;
     }
 
-    private void ClickActionCallback(InputAction.CallbackContext callbackContext)
+    private void OnClick(InputAction.CallbackContext callbackContext)
     {
         if (BGMusic != null) return;
         if (callbackContext.phase == InputActionPhase.Performed)

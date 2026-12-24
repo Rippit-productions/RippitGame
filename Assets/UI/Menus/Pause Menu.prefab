@@ -187,7 +187,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 700fa685635de654d9770c18fe9976c0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _DefaultObject: {fileID: 6030126131382190177}
+  TakeFocusOnStart: 1
+  _DefaultObj: {fileID: 8186657444352127331}
   OnMenuClose:
     m_PersistentCalls:
       m_Calls: []
@@ -447,7 +448,15 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4995936976556800438, guid: bb2602bd6e80b11488c863b15a5f4a08, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4995936976556800438, guid: bb2602bd6e80b11488c863b15a5f4a08, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 4806408478263393096}
+    - target: {fileID: 4995936976556800438, guid: bb2602bd6e80b11488c863b15a5f4a08, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
       objectReference: {fileID: 4806408478263393096}
     - target: {fileID: 4995936976556800438, guid: bb2602bd6e80b11488c863b15a5f4a08, type: 3}
@@ -455,16 +464,32 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 4995936976556800438, guid: bb2602bd6e80b11488c863b15a5f4a08, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4995936976556800438, guid: bb2602bd6e80b11488c863b15a5f4a08, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: CloseMenu
+      objectReference: {fileID: 0}
+    - target: {fileID: 4995936976556800438, guid: bb2602bd6e80b11488c863b15a5f4a08, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: TakeControllerFocus
       objectReference: {fileID: 0}
     - target: {fileID: 4995936976556800438, guid: bb2602bd6e80b11488c863b15a5f4a08, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: PauseMenu, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 4995936976556800438, guid: bb2602bd6e80b11488c863b15a5f4a08, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: Menu, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 4995936976556800438, guid: bb2602bd6e80b11488c863b15a5f4a08, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 4995936976556800438, guid: bb2602bd6e80b11488c863b15a5f4a08, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: PlayerController, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 6319780783836638935, guid: bb2602bd6e80b11488c863b15a5f4a08, type: 3}
       propertyPath: m_UpdateMode
@@ -499,12 +524,17 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4995936976556800438, guid: bb2602bd6e80b11488c863b15a5f4a08, type: 3}
   m_PrefabInstance: {fileID: 620762017823980900}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 8186657444352127331}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &8186657444352127331 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8719455232332499975, guid: bb2602bd6e80b11488c863b15a5f4a08, type: 3}
+  m_PrefabInstance: {fileID: 620762017823980900}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &3075665604931193958
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -665,17 +695,12 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 4499308615510859848, guid: bb2602bd6e80b11488c863b15a5f4a08, type: 3}
   m_PrefabInstance: {fileID: 3075665604931193958}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &6030126131382190177 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8719455232332499975, guid: bb2602bd6e80b11488c863b15a5f4a08, type: 3}
-  m_PrefabInstance: {fileID: 3075665604931193958}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &8069280272075961808 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4995936976556800438, guid: bb2602bd6e80b11488c863b15a5f4a08, type: 3}
   m_PrefabInstance: {fileID: 3075665604931193958}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6030126131382190177}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}

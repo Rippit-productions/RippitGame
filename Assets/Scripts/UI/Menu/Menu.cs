@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -8,12 +9,10 @@ using UnityEngine.EventSystems;
 public class Menu : MonoBehaviour
 {
     [SerializeField] protected bool TakeFocusOnStart = true;
-    [SerializeField] private GameObject _DefaultObj;
+    public GameObject DefaultObject => _DefaultObj;
+    [SerializeField] protected GameObject _DefaultObj;
     // GameObject to go back to when back button is pressed.
 
-    private PlayerController _OwnerController;
-
-    private CanvasSwitcher _CanvasSwitchers => GetComponentInChildren<CanvasSwitcher>();
     protected void Start()
     {
         if (TakeFocusOnStart)
@@ -22,7 +21,7 @@ public class Menu : MonoBehaviour
         }
     }
 
-    public Menu GetRootMenu()
+    public Menu GetRoot()
     {
         var menus = GetComponentsInParent<Menu>();
         if (menus.Length == 0) return this;
@@ -30,17 +29,6 @@ public class Menu : MonoBehaviour
         {
             return menus.Last();
         }
-    }
-
-    public void TakeControllerFocus(PlayerController Controller)
-    {
-        Controller.SetUIFocus(this._DefaultObj);
-        Controller.SetUIRoot(GetRootMenu().gameObject);
-    }
-
-    public void GiveFocusToMenu(Menu TargetMenu)
-    {
-        TargetMenu.TakeControllerFocus(this._OwnerController);
     }
 
 }

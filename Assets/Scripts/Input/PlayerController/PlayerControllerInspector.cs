@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine;
@@ -14,7 +15,12 @@ public class PlayerControllerInspector : Editor
     {
         var root = new VisualElement();
 
-        // Action References
+        var DefaultModeField = new EnumField("Default Input Mode", PlayerController.InputMode.GameAndUI);
+        DefaultModeField.BindProperty(serializedObject.FindProperty("_DefaultInputMode"));
+        root.Add(DefaultModeField);
+
+        root.Add(CreateHeader("Game Input "));
+        // Game Input Actions
         PropertyField[] ActionFields =
         {
             new PropertyField(serializedObject.FindProperty("_MoveAction")),
@@ -29,22 +35,34 @@ public class PlayerControllerInspector : Editor
             root.Add(actionField);
         }
 
-        // Input Map Fields
-        root.Add(CreateInputMapField("Default Map", serializedObject.FindProperty("_DefaultActionMap")));
 
+        // Generic Inputs
+        root.Add(CreateHeader("Generic Input"));
+        root.Add(new PropertyField(serializedObject.FindProperty("_PauseAction")));
+
+
+        root.Add(CreateHeader("InputMaps"));
+
+        // Input Map Fields
+        root.Add(CreateInputMapField("Game Input Map", serializedObject.FindProperty("_PlayerActionMap")));
+        root.Add(CreateInputMapField("UI Input Map", serializedObject.FindProperty("_UIActionMap")));
         return root;
     }
 
+
+    private Label CreateHeader(string text)
+    {
+        var header = new Label(text);
+        header.style.unityFontStyleAndWeight = FontStyle.Bold;
+        header.style.marginTop = 10;
+        header.style.marginBottom = 5;
+        return header;
+    }
     // Create drop down for input action maps
     private DropdownField CreateInputMapField(string name, SerializedProperty property)
     {
         var field = new DropdownField(name);
         field.choices.AddRange(GetActionMapNames());
-        field.RegisterCallback<FocusInEvent>(e =>
-        {
-            field.choices.Clear();
-            field.choices.AddRange(GetActionMapNames());
-        });
         field.BindProperty(property);
         return field;
     }

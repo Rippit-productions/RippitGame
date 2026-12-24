@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -11,6 +12,13 @@ using UnityEngine.UIElements.InputSystem;
 [RequireComponent(typeof(PlayerInput))]
 public class PlayerController : MonoBehaviour
 {
+    public enum InputMode
+    {
+        Game,
+        UI,
+        GameAndUI
+    }
+
     public int PlayerIndex => _PlayerInputComponent.playerIndex;
     public PlayerInput InputComponent => _PlayerInputComponent;
     private PlayerInput _PlayerInputComponent;
@@ -20,7 +28,11 @@ public class PlayerController : MonoBehaviour
     public MultiplayerEventSystem EventSystem => _EventSystem;
     private MultiplayerEventSystem _EventSystem;
 
-    [SerializeField] private string _DefaultActionMap;
+
+    [SerializeField] private InputMode _DefaultInputMode = InputMode.Game;
+    public InputMode CurrentInputMode => _InputMode;
+    private InputMode _InputMode;
+
     [SerializeField] private string _PlayerActionMap;
     [SerializeField] private string _UIActionMap;
 
@@ -29,6 +41,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private InputActionReference _JumpAction;
     [SerializeField] private InputActionReference _TrickAction;
     [SerializeField] private InputActionReference _GrappleAction;
+
     [SerializeField] private InputActionReference _PauseAction;
 
     public InputAction Pause => _PlayerInputComponent.actions.FindAction(_PauseAction.name);
@@ -49,7 +62,12 @@ public class PlayerController : MonoBehaviour
         }
 
     }
-    
+
+    void Start()
+    {
+        SetInputMode(this._DefaultInputMode);
+    }
+
     void Awake()
     {
         _UIInput = GetComponent<InputSystemUIInputModule>();
@@ -60,9 +78,23 @@ public class PlayerController : MonoBehaviour
         _PlayerInputComponent.notificationBehavior = PlayerNotifications.InvokeCSharpEvents;
     }
 
-    private void Start()
+    public void SetInputMode(InputMode mode)
     {
-        _PlayerInputComponent.SwitchCurrentActionMap(_DefaultActionMap);
+
+        _PlayerInputComponent.actions.FindAction(this._PauseAction.name).Enable();
+        _PlayerInputComponent.actions.FindActionMap(this._UIActionMap).Enable();
+
+        switch (mode){
+            case InputMode.Game:
+                _PlayerInputComponent.actions.FindActionMap(this._PlayerActionMap).Enable();
+                break;
+            case InputMode.UI:
+                _PlayerInputComponent.actions.FindActionMap(this._PlayerActionMap).Disable();
+                break;
+            default:
+                break;
+            
+        }
     }
 
     public void SetUIFocus(GameObject target)
@@ -73,12 +105,5 @@ public class PlayerController : MonoBehaviour
     public void SetUIRoot(GameObject target)
     {
         EventSystem.playerRoot = target;
-    }
-
-    public void SetEnabled(bool value)
-    {
-        _PlayerInputComponent.enabled = value;
-        this.enabled = value;
-        _UIInput.enabled = value;
     }
 }

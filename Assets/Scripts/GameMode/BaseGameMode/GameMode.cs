@@ -14,15 +14,14 @@ public class BaseGameMode : MonoBehaviour
     public static BaseGameMode Instance => _Instance;
     private static BaseGameMode _Instance;
     
-    [SerializeField] protected PauseMenu _PauseMenu;
 
     private bool _CanPause = true;
     private bool _IsPaused = false;
     public bool IsPaused {
         get { return _IsPaused; }
     }
-    public UnityEvent OnPause = new UnityEvent();
-    public UnityEvent OnUnPause = new UnityEvent();
+    public static UnityEvent OnPause = new UnityEvent();
+    public static UnityEvent OnUnPause = new UnityEvent();
 
 
     protected void Awake()
@@ -35,12 +34,11 @@ public class BaseGameMode : MonoBehaviour
         {
             _Instance = this;
         }
-        _PauseMenu.OnMenuClose.AddListener(UnPause);
     }
 
     protected void OnDestroy()
     {
-        _PauseMenu.OnMenuClose.RemoveListener(UnPause);
+        _Instance = null;
     }
 
     public void SetPausable(bool value)
@@ -54,7 +52,6 @@ public class BaseGameMode : MonoBehaviour
         Time.timeScale = 0.0f;
         _IsPaused = true;
         OnPause.Invoke();
-        _PauseMenu.gameObject.SetActive(true);
     }
 
     public void UnPause()

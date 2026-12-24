@@ -119,9 +119,20 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &648339633 stripped
+--- !u!114 &127731893 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1208376886232278138, guid: 0e2a36b20e849764b9501bddbaa6a327, type: 3}
+  m_PrefabInstance: {fileID: 3921332830082059357}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc72ac699366f73498057ff156d1214d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!1 &220465973 stripped
 GameObject:
-  m_CorrespondingSourceObject: {fileID: 2183359391061447553, guid: 0e2a36b20e849764b9501bddbaa6a327, type: 3}
+  m_CorrespondingSourceObject: {fileID: 1787168948787029788, guid: 0e2a36b20e849764b9501bddbaa6a327, type: 3}
   m_PrefabInstance: {fileID: 3921332830082059357}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &664737746
@@ -157,14 +168,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 83140b2cbe7b118418c2acecac3dee8f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _DefaultActionMap: UI
+  _DefaultInputMode: 1
   _PlayerActionMap: Player
   _UIActionMap: UI
   _MoveAction: {fileID: -1680190386980627800, guid: 7add838aa28739e4cb9c72eac40d257f, type: 3}
   _JumpAction: {fileID: -543132210360157408, guid: ce8b708d3b1c306439392ad72a7ba5fd, type: 3}
   _TrickAction: {fileID: 9060028384682914260, guid: ce8b708d3b1c306439392ad72a7ba5fd, type: 3}
   _GrappleAction: {fileID: 4881606065484478325, guid: ce8b708d3b1c306439392ad72a7ba5fd, type: 3}
-  _PauseAction: {fileID: 1818203018372000977, guid: ce8b708d3b1c306439392ad72a7ba5fd, type: 3}
+  _PauseAction: {fileID: 2707344158739426688, guid: ce8b708d3b1c306439392ad72a7ba5fd, type: 3}
 --- !u!114 &664737748
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -483,7 +494,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76c392e42b5098c458856cdf6ecaaaa1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_FirstSelected: {fileID: 648339633}
+  m_FirstSelected: {fileID: 220465973}
   m_sendNavigationEvents: 1
   m_DragThreshold: 10
 --- !u!1 &1341235784
@@ -564,6 +575,18 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 379206371398086400, guid: 0e2a36b20e849764b9501bddbaa6a327, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 127731893}
+    - target: {fileID: 379206371398086400, guid: 0e2a36b20e849764b9501bddbaa6a327, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: SwitchToObject
+      objectReference: {fileID: 0}
+    - target: {fileID: 379206371398086400, guid: 0e2a36b20e849764b9501bddbaa6a327, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: CanvasSwitcher, CanvasSwitcher
+      objectReference: {fileID: 0}
     - target: {fileID: 385762712900460377, guid: 0e2a36b20e849764b9501bddbaa6a327, type: 3}
       propertyPath: m_Name
       value: Main Menu
@@ -591,6 +614,10 @@ PrefabInstance:
     - target: {fileID: 604458300857287095, guid: 0e2a36b20e849764b9501bddbaa6a327, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1208376886232278138, guid: 0e2a36b20e849764b9501bddbaa6a327, type: 3}
+      propertyPath: DefaultIndex
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1510192438989822255, guid: 0e2a36b20e849764b9501bddbaa6a327, type: 3}
       propertyPath: m_AnchorMax.y

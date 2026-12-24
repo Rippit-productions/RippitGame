@@ -69,14 +69,16 @@ public class RaceGameMode : BaseGameMode
             if (!this.IsPaused)
                 Pause();
             else UnPause();
-            var TargetUIObj = _PauseMenu.DefaultObject;
+            var DefaultUIObject = PauseMenu.Instance.DefaultObject;
             var controller = Skater.All[0].PlayerController;
-            controller.SetUIFocus(TargetUIObj);
+
+            controller.SetUIFocus(DefaultUIObject);
+            controller.SetUIRoot(PauseMenu.Instance.gameObject);
         };
 
         foreach (var player in players)
         {
-            player.PlayerController.SetEnabled(false);
+            player.PlayerController.SetInputMode(PlayerController.InputMode.UI);
         }
     }
 
@@ -118,7 +120,7 @@ public class RaceGameMode : BaseGameMode
     {
         foreach (var player in Skater.All)
         {
-            player.PlayerController.SetEnabled(true);
+            player.PlayerController.SetInputMode(PlayerController.InputMode.Game);
         }
         _State = RaceState.InProgress;
         this.SetPausable(true);
